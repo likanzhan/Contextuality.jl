@@ -19,9 +19,12 @@ function ominus(a, N)
 end
 
 """
-    SODD(xs)
+    SODD(xs; sodd = true)
 
 Similar to `CHSH`, but more compelx.
+return two values:
+- Traditional CHSH, return the `n`th value.
+- Return the maximum value.
 
 """
 function SODD(xs)
@@ -36,5 +39,5 @@ function SODD(xs)
     end
     mat = Matrix(hcat(mv...)')
     vals = mat * xs
-    maximum(vals)
+    return (bell = vals[n], sodd = maximum(vals))
 end
